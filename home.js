@@ -113,7 +113,7 @@ async function fetchCat(path,max){
     const r=await fetch(path,{credentials:'same-origin',signal:ac.signal}); clearTimeout(tm); if(!r.ok) return [];
     const d=new DOMParser().parseFromString(await r.text(),'text/html');
     return [...d.querySelectorAll('a.Product-item[href*="/products/"]')].map(a=>{
-      const raw=((a.querySelector('.Product-title')||{}).textContent||'').replace(/\s+/g,' ').trim(); const {b,n}=parseTitle(raw);
+      const raw=((a.querySelector('.Product-title')||{}).textContent||'').replace(/\s+/g,' ').replace(/訂製球鞋\s*/,'').trim(); const {b,n}=parseTitle(raw);
       const pe=a.querySelector('.price__sale')||a.querySelector('.Label-price:not(.Label-price-original)'); const pt=pe?pe.textContent:'';
       const nums=[...pt.matchAll(/NT\$\s?([\d,]+)/g)].map(m=>+m[1].replace(/,/g,''));
       const oe=a.querySelector('.Label-price-original'); const o=oe?+((oe.textContent.match(/[\d,]+/)||['0'])[0].replace(/,/g,'')):0;
@@ -128,7 +128,7 @@ function readNative(id){
     const a=p.querySelector('a[href*="/products/"]'); if(!a) return null;
     const pe=p.querySelector('.price-sale')||p.querySelector('.quick-cart-price .price:not(.price-crossed)')||p.querySelector('.quick-cart-price');
     const pt=pe?pe.textContent:''; const nums=[...pt.matchAll(/NT\$\s?([\d,]+)/g)].map(m=>+m[1].replace(/,/g,''));
-    const raw=((p.querySelector('.title')||{}).textContent||'').trim(); const {b,n}=parseTitle(raw);
+    const raw=((p.querySelector('.title')||{}).textContent||'').replace(/訂製球鞋\s*/,'').trim(); const {b,n}=parseTitle(raw);
     const oe=p.querySelector('.price-crossed'); const o=oe?+((oe.textContent.match(/[\d,]+/)||['0'])[0].replace(/,/g,'')):0;
     return {b:escH(b),n:escH(n),href:a.getAttribute('href').replace(/[?&]draft=true/,''),src:pick(p.querySelector('.second-image img'))||pick(p.querySelector('img')),src2:pick(p.querySelector('img')),t:raw,o,p:nums[0]||0,from:/~/.test(pt)};
   }).filter(Boolean);
