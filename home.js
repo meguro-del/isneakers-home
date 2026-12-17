@@ -95,7 +95,7 @@ setCw(0);
 /* 限時預購／精選服飾：讀同頁的 SHOPLINE 原生商品列表，套初稿卡片樣式（商品圖用第 2 張） */
 function escH(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function parseTitle(t){
-  t=t.replace(/^.*?｜/,'').replace(/\s+/g,' ').trim();
+  t=t.replace(/^.*?(｜| \| )/,'').replace(/\s+/g,' ').trim();
   const w=t.split(' ');
   while(w.length>2&&(/^(?=.*\d)[A-Z0-9][A-Z0-9-]{4,}$/.test(w[w.length-1])||/^\d{4}年$/.test(w[w.length-1])||/^(男款|女款)$/.test(w[w.length-1]))) w.pop();
   t=w.join(' ').replace(/ x /gi,' × ');
@@ -196,8 +196,8 @@ renderShades(SG);
 const RANK=readNative('isnplrank');
 function rkParse(raw){
   const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const t=raw.replace(/^.*?｜/,'').replace(/現貨秒發/g,'').replace(/\s+/g,' ').trim();
-  const BR=['ASICS','BALENCIAGA','YEEZY','XVESSEL','FERRARI','PUMA','DIOR','SALOMON','MIU MIU','BAPE','NIKE','JORDAN','ADIDAS','NEW BALANCE','CELINE','PRADA','SAINT LAURENT','VLONE','OFF-WHITE','DREW HOUSE','CONVERSE','HOKA','CROCS','ON'];
+  const t=raw.replace(/^.*?(｜| \| )/,'').replace(/現貨秒發/g,'').replace(/\s+/g,' ').trim();
+  const BR=['ASICS','BALENCIAGA','YEEZY','XVESSEL','FERRARI','PUMA','DIOR','SALOMON','MIU MIU','BAPE','NIKE','JORDAN','ADIDAS','NEW BALANCE','CELINE','PRADA','SAINT LAURENT','VLONE','OFF-WHITE','DREW HOUSE','CONVERSE','HOKA','CROCS','ON','MAISON MIHARA YASUHIRO','AAPE','UNDEFEATED','SUPREME'];
   const up=t.toUpperCase(); let best=null;
   for(const b of BR){ const m=up.match(new RegExp('(^|[^A-Z])'+b.replace(' ','\\s+')+'(?![A-Z])')); if(m&&(!best||m.index<best.i)) best={b,i:m.index}; }
   const n=t.split(' ').filter(x=>!/^(?=.*\d)[A-Za-z0-9_-]{5,}$/.test(x)).join(' ').replace(/ x /gi,' × ');
