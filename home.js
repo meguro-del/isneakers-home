@@ -17,6 +17,10 @@ document.querySelectorAll('#shopline-section-header .header__logo').forEach(func
 
 function isnMain(){
 
+const IMG = id => `https://shoplineimg.com/5c895a4e7f65960001080f83/${id}/540x.webp?source_format=jpg`;
+const P = s => `https://www.isneakers171.com/products/${s}`;
+const fmt = n => 'NT$' + n.toLocaleString('en-US');
+const per = n => Math.ceil(n/24);
 /* 本週主打：配色切換，點圖或按鈕進商品頁 */
 const HERO_NAME='Asics Gel-Kahana 8';
 /* 本週熱銷 No.1（上線後由 SHOPLINE 商品列表 isnplhero 帶入，第一個＝預設顯示） */
